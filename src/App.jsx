@@ -12,7 +12,6 @@ import Footer from "./components/Footer"
 import Cursor from "./components/Cursor"
 
 function App() {
-
   const [darkMode, setDarkMode] = useState(true)
 
   useEffect(() => {
@@ -24,20 +23,20 @@ function App() {
   }, [darkMode])
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-black dark:text-white">
-
-      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
-
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <CodingProfiles />
-      <LinkedInSection />
-      <Certificates />
-      <Contact />
-      <Footer />
+    <div className="relative min-h-screen bg-sand-50 dark:bg-espresso-950 text-[#1C1714] dark:text-[#F5F0E8] transition-colors duration-300 selection:bg-amber-500/25">
       <Cursor />
+      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+      <main className="relative z-10">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <CodingProfiles />
+        <LinkedInSection />
+        <Certificates />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   )
 }

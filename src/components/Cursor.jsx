@@ -1,32 +1,52 @@
 import { useEffect, useState } from "react"
+import { motion as Motion, useMotionValue, useSpring } from "framer-motion"
 
 function Cursor() {
-  const [position, setPosition] = useState({ x: 0, y: 0 })
+  const [enabled] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches
+  )
+  const [hoveringInteractive, setHoveringInteractive] = useState(false)
+
+  const mouseX = useMotionValue(-100)
+  const mouseY = useMotionValue(-100)
+
+  const springX = useSpring(mouseX, { stiffness: 320, damping: 28, mass: 0.5 })
+  const springY = useSpring(mouseY, { stiffness: 320, damping: 28, mass: 0.5 })
 
   useEffect(() => {
-    const moveCursor = (e) => {
-      setPosition({
-        x: e.clientX,
-        y: e.clientY
-      })
+    if (!enabled) return
+
+    const handleMove = (e) => {
+      mouseX.set(e.clientX)
+      mouseY.set(e.clientY)
+
+      const target = e.target.closest("a, button, input, textarea, [role='button']")
+      setHoveringInteractive(Boolean(target))
     }
 
-    window.addEventListener("mousemove", moveCursor)
+    window.addEventListener("mousemove", handleMove, { passive: true })
+    return () => window.removeEventListener("mousemove", handleMove)
+  }, [enabled, mouseX, mouseY])
 
-    return () => {
-      window.removeEventListener("mousemove", moveCursor)
-    }
-  }, [])
+  if (!enabled) return null
 
   return (
-    <div
-      className="fixed top-0 left-0 pointer-events-none z-[9999]"
-      style={{
-        transform: `translate(${position.x}px, ${position.y}px)`
+    <Motion.div
+      aria-hidden="true"
+      className="fixed top-0 left-0 pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-transform duration-150"
+      animate={{
+        scale: hoveringInteractive ? 1.7 : 1,
+        borderColor: hoveringInteractive
+          ? "rgba(217, 119, 6, 0.75)"
+          : "rgba(148, 166, 120, 0.55)",
       }}
-    >
-      <div className="w-4 h-4 rounded-full border-2 border-blue-400 shadow-[0_0_10px_rgba(59,130,246,0.7)]"></div>
-    </div>
+      style={{
+        x: springX,
+        y: springY,
+        width: 24,
+        height: 24,
+      }}
+    />
   )
 }
 

@@ -8,52 +8,53 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
         pacifico: ['Pacifico', 'cursive'],
       },
-      animation: {
-        'gradient-x': 'gradient-x 3s ease infinite',
-        'float': 'float 6s ease-in-out infinite',
+      colors: {
+        espresso: {
+          950: '#14110F',
+          900: '#1B1714',
+          850: '#221D19',
+          800: '#2B241F',
+        },
+        sand: {
+          25: '#FAF7F2',
+          50: '#F5F0E8',
+          100: '#ECE4D8',
+          200: '#DFD4C3',
+        },
+        olive: {
+          300: '#B5C29E',
+          400: '#94A678',
+          500: '#6E7F53',
+          600: '#55633F',
+          700: '#3F4A2E',
+        },
       },
       keyframes: {
         'gradient-x': {
           '0%, 100%': {
             'background-size': '200% 200%',
-            'background-position': 'left center'
+            'background-position': 'left center',
           },
           '50%': {
             'background-size': '200% 200%',
-            'background-position': 'right center'
+            'background-position': 'right center',
           },
         },
-        'float': {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-20px)' },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-12px)' },
         },
-        'blob': {
-          '0%': { transform: 'translate(0px, 0px) scale(1)' },
-          '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-          '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-          '100%': { transform: 'translate(0px, 0px) scale(1)' },
-        }
       },
       animation: {
-        'gradient-x': 'gradient-x 3s ease infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'blob': 'blob 7s infinite',
-      }
+        'gradient-x': 'gradient-x 6s ease infinite',
+        float: 'float 6s ease-in-out infinite',
+      },
     },
   },
-  plugins: [
-    function({ addUtilities }) {
-      const newUtilities = {
-        '.animation-delay-2000': {
-          'animation-delay': '2s',
-        },
-        '.animation-delay-4000': {
-          'animation-delay': '4s',
-        },
-      }
-      addUtilities(newUtilities)
-    }
-  ],
+  plugins: [],
 }

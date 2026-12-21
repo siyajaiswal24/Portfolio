@@ -2,6 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(217, 119, 6, 0.22);
+    color: inherit;
+  }
+}
+
 @layer utilities {
   .scrollbar-hide {
     -ms-overflow-style: none;
@@ -10,12 +28,50 @@
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
+
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(92, 83, 73, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(92, 83, 73, 0.07) 1px, transparent 1px);
+    background-size: 52px 52px;
+  }
+
+  .dark .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(245, 240, 232, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(245, 240, 232, 0.04) 1px, transparent 1px);
+    background-size: 52px 52px;
+  }
+
+  .bg-dot-pattern {
+    background-image: radial-gradient(rgba(110, 127, 83, 0.2) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .dark .bg-dot-pattern {
+    background-image: radial-gradient(rgba(245, 240, 232, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .glass-surface {
+    @apply bg-sand-25/85 dark:bg-espresso-850/80 backdrop-blur-md border border-[#1C1714]/[0.09] dark:border-[#F5F0E8]/[0.09];
+  }
 }
 
-* {
-  cursor: none !important;
+/* Warm understated scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-html {
-  scroll-behavior: smooth;
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 130, 70, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 119, 6, 0.55);
 }

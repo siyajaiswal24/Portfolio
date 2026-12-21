@@ -1,249 +1,262 @@
-import { useEffect, useRef } from "react"
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa"
-import { motion, useAnimation, useInView } from "framer-motion"
+import { useState } from "react"
+import { FaGithub, FaExternalLinkAlt, FaCodeBranch } from "react-icons/fa"
+import { motion as Motion, AnimatePresence } from "framer-motion"
 
 const projects = [
   {
     title: "AlphaLens",
+    category: "fullstack",
+    tag: "AI & Data",
     description:
       "An advanced AI-powered platform for data visualization, debugging, and deep insights.",
     image: "/images/alphalens.png",
     tech: ["React", "Node.js", "Express", "Tailwind"],
     github: "https://github.com/siyajaiswal24/Alphalens",
-    live: "https://alphalens-seven.vercel.app/"
+    live: "https://alphalens-seven.vercel.app/",
+  },
+  {
+    title: "Planora",
+    category: "fullstack",
+    tag: "Travel Tech",
+    description:
+      "A modern itinerary planner that generates personalized travel plans based on user preferences and destination insights.",
+    image: "/images/planora.png",
+    tech: ["React", "Node.js", "Express", "APIs"],
+    github: "https://github.com/siyajaiswal24/Planora",
+    live: "https://travelplanora.vercel.app",
   },
   {
     title: "TradThrift",
+    category: "fullstack",
+    tag: "E-Commerce",
     description:
-      "A modern thrift store platform where users can buy, sell and rent outfits. Includes outfit planner chatbot and reward based games.",
+      "A modern thrift store platform where users can buy, sell and rent outfits. Includes outfit planner chatbot and reward-based games.",
     image: "/images/trad.png",
     tech: ["React", "Node.js", "MongoDB", "Express"],
     github: "",
-    live: ""
+    live: "",
   },
   {
     title: "Budget Planner",
+    category: "fullstack",
+    tag: "FinTech",
     description:
       "A budgeting platform where users can track income and expenses, manage savings and organize finances easily.",
     image: "/images/budgetplanner.png",
     tech: ["PHP", "HTML", "JavaScript", "CSS", "SQL"],
     github: "https://github.com/siyajaiswal24/Budget-Planner",
-    live: "https://siyaa-budget.infinityfreeapp.com/"
-  },
-  {
-    title: "Forest Conservation",
-    description:
-      "A website created to spread awareness about wildlife and forest conservation.",
-    image: "/images/wildlife.png",
-    tech: [],
-    github: "https://forestconservation.my.canva.site/wildlife",
-    live: "https://forestconservation.my.canva.site/wildlife"
+    live: "https://siyaa-budget.infinityfreeapp.com/",
   },
   {
     title: "Blog Website",
+    category: "fullstack",
+    tag: "CMS",
     description:
       "A responsive blogging platform where users can read and publish posts with authentication and database storage.",
     image: "/images/blog.png",
     tech: ["React", "Node.js", "MongoDB"],
     github: "https://github.com/siyajaiswal24/Blogwebsite",
-    live: ""
+    live: "",
   },
   {
     title: "Portfolio Website",
+    category: "frontend",
+    tag: "Personal",
     description:
       "My personal developer portfolio showcasing my projects, skills and coding profiles.",
     image: "/images/portfolio.png",
     tech: ["React", "Tailwind", "JavaScript"],
     github: "https://github.com/siyajaiswal24/Portfolio",
-    live: "https://portfolio-git-main-siyajaiswal24s-projects.vercel.app/"
+    live: "https://portfolio-git-main-siyajaiswal24s-projects.vercel.app/",
+  },
+  {
+    title: "Forest Conservation",
+    category: "frontend",
+    tag: "Awareness",
+    description:
+      "A website created to spread awareness about wildlife and forest conservation.",
+    image: "/images/wildlife.png",
+    tech: ["Web Design", "Visual Storytelling"],
+    github: "",
+    live: "https://forestconservation.my.canva.site/wildlife",
   },
   {
     title: "Todo App",
+    category: "frontend",
+    tag: "Productivity",
     description:
       "A simple task manager where users can add, update and delete daily tasks.",
     image: "/images/todo.png",
     tech: ["React", "JavaScript", "CSS"],
     github: "https://github.com/siyajaiswal24/Todo-App",
-    live: ""
+    live: "",
   },
-  {
-    title: "Planora",
-    description:
-      "A modern itinerary planner that generates personalized travel plans based on user preferences and destination insights.",
-    image: "/images/planora.png",
-    tech: ["React", "Node.js", "Express","APIs"],
-    github: "https://github.com/siyajaiswal24/Planora",
-    live: "https://travelplanora.vercel.app"
-  }
+]
+
+const filters = [
+  { id: "all", label: "All Projects" },
+  { id: "fullstack", label: "Full Stack" },
+  { id: "frontend", label: "Frontend & Web" },
 ]
 
 function Projects() {
-  const scrollRef = useRef(null)
-  const containerRef = useRef(null)
-  const isInView = useInView(containerRef, { once: true, margin: "-100px" })
-  const controls = useAnimation()
+  const [activeFilter, setActiveFilter] = useState("all")
 
-  useEffect(() => {
-    if (isInView) {
-      controls.start("visible")
-    }
-  }, [isInView, controls])
-
-  useEffect(() => {
-    const slider = scrollRef.current
-
-    // Pause animation on hover functionality
-    let intervalId;
-    
-    const startScroll = () => {
-      intervalId = setInterval(() => {
-        if (!slider) return
-        slider.scrollBy({ left: 350, behavior: 'smooth' })
-        
-        if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 10) {
-          // Reset to start when reaching end
-          setTimeout(() => {
-            slider.scrollTo({ left: 0, behavior: 'smooth' })
-          }, 500)
-        }
-      }, 3000)
-    }
-
-    startScroll()
-
-    const handleMouseEnter = () => clearInterval(intervalId)
-    const handleMouseLeave = () => startScroll()
-
-    if (slider) {
-      slider.addEventListener('mouseenter', handleMouseEnter)
-      slider.addEventListener('mouseleave', handleMouseLeave)
-    }
-
-    return () => {
-      clearInterval(intervalId)
-      if (slider) {
-        slider.removeEventListener('mouseenter', handleMouseEnter)
-        slider.removeEventListener('mouseleave', handleMouseLeave)
-      }
-    }
-  }, [])
+  const visibleProjects =
+    activeFilter === "all"
+      ? projects
+      : projects.filter((p) => p.category === activeFilter)
 
   return (
     <section
       id="projects"
-      className="py-24 px-6 md:px-16 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 relative overflow-hidden"
+      className="relative py-24 sm:py-28 px-6 sm:px-10 bg-sand-25 dark:bg-espresso-900 border-y border-[#1C1714]/[0.07] dark:border-[#F5F0E8]/[0.07] overflow-hidden"
     >
-      {/* Background decorations */}
-      <div className="absolute top-40 -left-40 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl mix-blend-multiply dark:mix-blend-screen pointer-events-none"></div>
-      <div className="absolute bottom-10 -right-20 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl mix-blend-multiply dark:mix-blend-screen pointer-events-none"></div>
-
-      <div className="max-w-7xl mx-auto relative z-10" ref={containerRef}>
-
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          animate={controls}
-          variants={{
-            visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-          }}
-          className="text-center mb-16"
+      <div className="max-w-6xl mx-auto relative z-10">
+        {/* Header */}
+        <Motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
         >
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-4">
-            Featured <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-600">Projects</span>
-          </h2>
-          <p className="text-lg text-slate-500 dark:text-slate-400">
-            Some of my recent work and personal projects
-          </p>
-        </motion.div>
+          <div>
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-amber-700 dark:text-amber-400 mb-3">
+              03 // Selected Work
+            </p>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1C1714] dark:text-[#F5F0E8]">
+              Featured{" "}
+              <span className="font-serif italic font-normal text-4xl sm:text-[3.4rem] bg-clip-text text-transparent bg-gradient-to-r from-amber-700 via-amber-600 to-olive-600 dark:from-amber-300 dark:via-amber-400 dark:to-olive-300">
+                Projects
+              </span>
+            </h2>
+          </div>
 
-        <div className="relative">
-          {/* Scroll indicators */}
-          <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-white dark:from-slate-900 to-transparent z-10 pointer-events-none"></div>
-          <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-white dark:from-slate-900 to-transparent z-10 pointer-events-none"></div>
+          {/* Filter Pills */}
+          <div className="flex flex-wrap gap-2">
+            {filters.map((filter) => {
+              const isActive = activeFilter === filter.id
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  onClick={() => setActiveFilter(filter.id)}
+                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+                    isActive
+                      ? "text-[#FAF7F2] dark:text-[#14110F]"
+                      : "glass-surface text-[#5C5349] dark:text-[#C9BFAF] hover:border-amber-500/50"
+                  }`}
+                >
+                  {isActive && (
+                    <Motion.span
+                      layoutId="project-filter-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#1C1714] dark:bg-[#F5F0E8] shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">{filter.label}</span>
+                </button>
+              )
+            })}
+          </div>
+        </Motion.div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={controls}
-            variants={{
-              visible: { opacity: 1, transition: { duration: 0.8, delay: 0.2 } }
-            }}
-            ref={scrollRef}
-            className="flex gap-8 overflow-x-auto pb-10 pt-4 scrollbar-hide snap-x snap-mandatory px-4 items-stretch"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
-            {projects.map((project, index) => (
-              <motion.div
-                key={index}
-                whileHover={{ y: -10 }}
-                className="min-w-[340px] w-[340px] h-[520px] snap-center bg-white dark:bg-slate-800 rounded-2xl shadow-lg hover:shadow-2xl hover:shadow-indigo-500/20 transition-all duration-300 overflow-hidden border border-slate-100 dark:border-slate-700 flex flex-col group"
+        {/* Project Grid */}
+        <Motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project, idx) => (
+              <Motion.article
+                key={project.title}
+                layout
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.3 }}
+                whileHover={{ y: -6 }}
+                className="group rounded-3xl glass-surface overflow-hidden flex flex-col hover:border-amber-500/50 hover:shadow-2xl hover:shadow-[#14110F]/10 dark:hover:shadow-black/40 transition-all duration-300"
               >
-                <div className="relative h-48 overflow-hidden">
-                  <div className="absolute inset-0 bg-indigo-900/20 group-hover:bg-transparent transition-colors duration-300 z-10"></div>
+                {/* Preview Image */}
+                <div className="relative aspect-[16/10] overflow-hidden bg-espresso-950/10 dark:bg-black/30">
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-espresso-950/10 to-transparent opacity-80" />
+
+                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                    <span className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-espresso-950/75 backdrop-blur-md text-[#F5F0E8] border border-[#F5F0E8]/15">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="px-3 py-1 rounded-full text-[11px] font-mono bg-espresso-950/75 backdrop-blur-md text-amber-300 border border-[#F5F0E8]/15">
+                      {project.tag}
+                    </span>
+                  </div>
                 </div>
 
+                {/* Body */}
                 <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="text-2xl font-bold mb-3 text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  <h3 className="text-xl font-bold text-[#1C1714] dark:text-[#F5F0E8] group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors mb-2">
                     {project.title}
                   </h3>
 
-                  <p className="text-slate-600 dark:text-slate-300 text-sm mb-6 flex-grow leading-relaxed">
+                  <p className="text-sm text-[#5C5349] dark:text-[#B8AEA2] leading-relaxed mb-5 flex-grow">
                     {project.description}
                   </p>
 
+                  {/* Tech Pills */}
                   {project.tech.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      {project.tech.map((tech, i) => (
+                    <div className="flex flex-wrap gap-1.5 mb-5">
+                      {project.tech.map((t) => (
                         <span
-                          key={i}
-                          className="px-3 py-1 text-xs font-medium rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800"
+                          key={t}
+                          className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#1C1714]/[0.05] dark:bg-[#F5F0E8]/[0.06] text-[#3D352E] dark:text-[#D9D0C3] border border-[#1C1714]/[0.07] dark:border-[#F5F0E8]/[0.08]"
                         >
-                          {tech}
+                          {t}
                         </span>
                       ))}
                     </div>
                   )}
 
-                  <div className="flex gap-3 mt-auto pt-4">
-                    {/* Code Button */}
-                    <a
-                      href={project.github || "#"}
-                      target={project.github ? "_blank" : "_self"}
-                      rel="noopener noreferrer"
-                      className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl transition-colors shadow-sm font-medium text-sm ${
-                        project.github
-                          ? "bg-slate-900 dark:bg-slate-700 text-white hover:bg-slate-800 dark:hover:bg-slate-600"
-                          : "bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed pointer-events-none"
-                      }`}
-                    >
-                      <FaGithub size={16} />
-                      Code
-                    </a>
+                  {/* Actions */}
+                  <div className="flex items-center gap-2.5 pt-4 border-t border-[#1C1714]/[0.07] dark:border-[#F5F0E8]/[0.07]">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#1C1714]/[0.06] dark:bg-[#F5F0E8]/[0.07] text-[#1C1714] dark:text-[#F5F0E8] hover:bg-[#1C1714] hover:text-[#FAF7F2] dark:hover:bg-[#F5F0E8] dark:hover:text-[#14110F] transition-colors"
+                      >
+                        <FaGithub className="text-sm" />
+                        Code
+                      </a>
+                    )}
 
-                    {/* Live Button */}
-                    <a
-                      href={project.live || project.github || "#"}
-                      target={(project.live || project.github) ? "_blank" : "_self"}
-                      rel="noopener noreferrer"
-                      className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl transition-opacity font-medium text-sm ${
-                        project.live || project.github
-                          ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:opacity-90 shadow-md shadow-indigo-500/20"
-                          : "bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed pointer-events-none"
-                      }`}
-                    >
-                      <FaExternalLinkAlt size={14} />
-                      Live
-                    </a>
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-[#FAF7F2] bg-amber-700 hover:bg-amber-600 dark:bg-amber-500 dark:text-[#14110F] dark:hover:bg-amber-400 shadow-sm transition-colors"
+                      >
+                        <FaExternalLinkAlt className="text-[11px]" />
+                        Live Demo
+                      </a>
+                    )}
+
+                    {!project.github && !project.live && (
+                      <span className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono text-[#8A8075] bg-[#1C1714]/[0.04] dark:bg-[#F5F0E8]/[0.04] border border-dashed border-[#1C1714]/15 dark:border-[#F5F0E8]/15">
+                        <FaCodeBranch className="text-amber-600 dark:text-amber-400" />
+                        In Active Development
+                      </span>
+                    )}
                   </div>
                 </div>
-              </motion.div>
+              </Motion.article>
             ))}
-          </motion.div>
-        </div>
-
+          </AnimatePresence>
+        </Motion.div>
       </div>
     </section>
   )

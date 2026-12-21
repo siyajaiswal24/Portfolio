@@ -1,74 +1,74 @@
-import { motion } from "framer-motion"
+import { motion as Motion } from "framer-motion"
+import { FaLinkedinIn, FaArrowRight } from "react-icons/fa"
+
+const linkedinStats = [
+  { value: "1k+", label: "Connections" },
+  { value: "20+", label: "Certifications" },
+  { value: "50+", label: "Verified Skills" },
+]
 
 function LinkedInSection() {
   return (
-    <section className="px-6 md:px-16 pt-12 pb-24 bg-slate-50 dark:bg-slate-950">
-      <div className="max-w-7xl mx-auto">
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+    <section className="px-6 sm:px-10 pb-24 bg-sand-50 dark:bg-espresso-950">
+      <div className="max-w-6xl mx-auto">
+        <Motion.div
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="rounded-[3rem] p-10 md:p-16 bg-gradient-to-br from-blue-600 via-indigo-700 to-purple-800 text-white relative overflow-hidden shadow-2xl shadow-indigo-900/20"
+          transition={{ duration: 0.6 }}
+          className="relative rounded-[2.25rem] p-[1px] bg-gradient-to-r from-amber-600/35 via-[#1C1714]/15 to-olive-500/35 dark:from-amber-400/25 dark:via-[#F5F0E8]/10 dark:to-olive-400/25 shadow-xl shadow-[#14110F]/10 dark:shadow-black/50"
         >
-          {/* Background decorations */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-white opacity-5 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4"></div>
+          <div className="relative rounded-[2.2rem] p-8 sm:p-12 lg:p-14 bg-sand-25 dark:bg-espresso-900 overflow-hidden">
+            <div className="relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-5 text-center lg:text-left">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25 mb-4">
+                  <FaLinkedinIn />
+                  Professional Network
+                </span>
 
-          <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-12">
-            
-            <div className="md:w-1/3 text-center md:text-left">
-              <h2 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
-                LinkedIn Profile
-              </h2>
-              <p className="text-indigo-100 text-lg mb-8">
-                Let's connect professionally and grow together in the tech industry.
-              </p>
-              <a
-                href="https://www.linkedin.com/in/siya-jaiswal/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block px-8 py-4 bg-white text-indigo-700 font-bold rounded-full hover:scale-105 transition-transform duration-300 shadow-lg"
-              >
-                Connect with me
-              </a>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1C1714] dark:text-[#F5F0E8] mb-3">
+                  Let&apos;s connect on{" "}
+                  <span className="font-serif italic font-normal text-4xl sm:text-[2.75rem] bg-clip-text text-transparent bg-gradient-to-r from-amber-700 to-olive-600 dark:from-amber-300 dark:to-olive-300">
+                    LinkedIn
+                  </span>
+                </h2>
+
+                <p className="text-sm sm:text-base text-[#5C5349] dark:text-[#B8AEA2] mb-7 leading-relaxed">
+                  Following tech trends, sharing milestones, and connecting with engineers, mentors, and builders across the industry.
+                </p>
+
+                <a
+                  href="https://www.linkedin.com/in/siya-jaiswal/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold text-[#FAF7F2] bg-[#1C1714] hover:bg-amber-700 dark:bg-amber-500 dark:text-[#14110F] dark:hover:bg-amber-400 shadow-md hover:-translate-y-0.5 transition-all"
+                >
+                  Connect with me
+                  <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform" />
+                </a>
+              </div>
+
+              <div className="lg:col-span-7 grid grid-cols-3 gap-3 sm:gap-5">
+                {linkedinStats.map((stat) => (
+                  <a
+                    key={stat.label}
+                    href="https://www.linkedin.com/in/siya-jaiswal/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group p-5 sm:p-7 rounded-2xl glass-surface hover:border-amber-500/50 text-center flex flex-col justify-center transition-all duration-300 hover:-translate-y-1"
+                  >
+                    <span className="text-2xl sm:text-4xl font-extrabold text-amber-700 dark:text-amber-400 group-hover:scale-105 transition-transform">
+                      {stat.value}
+                    </span>
+                    <span className="text-xs sm:text-sm font-medium text-[#5C5349] dark:text-[#B8AEA2] mt-1.5">
+                      {stat.label}
+                    </span>
+                  </a>
+                ))}
+              </div>
             </div>
-
-            <div className="md:w-2/3 grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 w-full">
-              
-              <a
-                href="https://www.linkedin.com/in/siya-jaiswal/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group p-6 md:p-8 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all duration-300 text-center flex flex-col justify-center"
-              >
-                <h3 className="text-4xl md:text-5xl font-black mb-2 group-hover:scale-110 transition-transform">1k+</h3>
-                <p className="text-sm md:text-base text-indigo-100 font-medium">Connections</p>
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/siya-jaiswal/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group p-6 md:p-8 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all duration-300 text-center flex flex-col justify-center"
-              >
-                <h3 className="text-4xl md:text-5xl font-black mb-2 group-hover:scale-110 transition-transform">20+</h3>
-                <p className="text-sm md:text-base text-indigo-100 font-medium">Certifications</p>
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/siya-jaiswal/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group p-6 md:p-8 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all duration-300 text-center flex flex-col justify-center col-span-2 md:col-span-1"
-              >
-                <h3 className="text-4xl md:text-5xl font-black mb-2 group-hover:scale-110 transition-transform">50+</h3>
-                <p className="text-sm md:text-base text-indigo-100 font-medium">Skills verified</p>
-              </a>
-
-            </div>
-
           </div>
-        </motion.div>
+        </Motion.div>
       </div>
     </section>
   )
