@@ -4,6 +4,28 @@ import { motion as Motion, AnimatePresence } from "framer-motion"
 
 const projects = [
   {
+    title: "Rentora",
+    category: "fullstack",
+    tag: "Rental Marketplace",
+    description:
+      "A peer-to-peer rental marketplace where users can list, discover and rent products with role-based dashboards, booking management and availability tracking.",
+    image: "/images/rentora.png",
+    tech: ["Python", "Django", "SQLite", "Bootstrap", "JavaScript"],
+    github: "",
+    live: "",
+  },
+  {
+    title: "CineMatch",
+    category: "fullstack",
+    tag: "AI & Analytics",
+    description:
+      "An intelligent movie recommendation and rating prediction platform featuring 1,680+ movies, personalized suggestions, predictive analytics and dynamic watchlists.",
+    image: "/images/cinematch.png",
+    tech: ["React", "Python", "MongoDB", "pymongo", "Tailwind CSS", "TMDB API"],
+    github: "",
+    live: "",
+  },
+  {
     title: "AlphaLens",
     category: "fullstack",
     tag: "AI & Data",
