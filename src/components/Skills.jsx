@@ -27,6 +27,8 @@ import {
   SiPostman,
   SiRender,
   SiExpress,
+  SiDjango,
+  SiSqlite,
 } from "react-icons/si"
 
 import { VscVscode } from "react-icons/vsc"
@@ -48,9 +50,11 @@ const skillsData = [
   { name: "Express.js", icon: SiExpress, category: "backend", color: "text-[#1C1714] dark:text-[#F5F0E8]" },
   { name: "PHP", icon: SiPhp, category: "backend", color: "text-stone-600 dark:text-stone-300" },
   { name: "Laravel", icon: FaLaravel, category: "backend", color: "text-rose-600 dark:text-rose-400" },
+  { name: "Django", icon: SiDjango, category: "backend", color: "text-emerald-700 dark:text-emerald-400" },
 
   { name: "MongoDB", icon: SiMongodb, category: "database", color: "text-emerald-600 dark:text-emerald-400" },
   { name: "SQL / MySQL", icon: SiMysql, category: "database", color: "text-sky-600 dark:text-sky-400" },
+  { name: "SQLite", icon: SiSqlite, category: "database", color: "text-sky-600 dark:text-sky-400" },
   { name: "DBMS", icon: FaDatabase, category: "database", color: "text-amber-700 dark:text-amber-400" },
 
   { name: "Git", icon: FaGitAlt, category: "tools", color: "text-orange-600 dark:text-orange-400" },
